@@ -4,7 +4,7 @@
 
 [English](https://github.com/Kronos-orm/kronos-example-solon/blob/main/README.md) | 简体中文
 
-这是一个基于Solon + Kronos ORM + JDK 17 + Maven + Kotlin 2.4.0的示例项目。
+这是一个基于Solon + Kronos ORM + JDK 17 + Maven + Kotlin 2.4.21的示例项目。
 
 如果您想了解更多关于Kronos的信息，请访问[Kronos](https://www.kotlinorm.com/)。
 
@@ -20,12 +20,12 @@
 <dependency>
     <groupId>com.kotlinorm</groupId>
     <artifactId>kronos-core</artifactId>
-    <version>0.2.3</version>
+    <version>0.4.0</version>
 </dependency>
 <dependency>
     <groupId>com.kotlinorm</groupId>
     <artifactId>kronos-jdbc-wrapper</artifactId>
-    <version>0.2.3</version>
+    <version>0.4.0</version>
 </dependency>
 </dependencies>
 ```
@@ -53,7 +53,7 @@
         <dependency>
             <groupId>com.kotlinorm</groupId>
             <artifactId>kronos-maven-plugin</artifactId>
-            <version>0.2.3</version>
+            <version>0.4.0</version>
         </dependency>
     </dependencies>
 </plugin>
@@ -117,3 +117,12 @@ http://localhost:8082
 如果接口返回的结果如下图所示，则表示Kronos已成功运行，编译器插件也已正常工作。
 
 ![screen](https://github.com/Kronos-orm/kronos-example-solon/blob/main/screenshot/img.png?raw=true)
+
+## 日志
+
+Kronos 默认输出到控制台。通过统一开关关闭日志；重新开启时保留日志类型、路径和自定义工厂：
+
+```kotlin
+Kronos.logging.enabled = false
+Kronos.logging.enabled = true
+```

@@ -4,7 +4,7 @@
 
 English | [简体中文](https://github.com/Kronos-orm/kronos-example-solon/blob/main/README-zh_CN.md)
 
-This is a sample project based on Solon + Kronos ORM + JDK 17 + Maven + Kotlin 2.4.0.
+This is a sample project based on Solon + Kronos ORM + JDK 17 + Maven + Kotlin 2.4.21.
 
 If you would like to learn more about Kronos, please visit [Kronos](https://www.kotlinorm.com/).
 
@@ -20,12 +20,12 @@ If you would like to learn more about Kronos, please visit [Kronos](https://www.
     <dependency>
         <groupId>com.kotlinorm</groupId>
         <artifactId>kronos-core</artifactId>
-        <version>0.2.3</version>
+        <version>0.4.0</version>
     </dependency>
     <dependency>
         <groupId>com.kotlinorm</groupId>
         <artifactId>kronos-jdbc-wrapper</artifactId>
-        <version>0.2.3</version>
+        <version>0.4.0</version>
     </dependency>
 </dependencies>
 ```
@@ -53,7 +53,7 @@ If you would like to learn more about Kronos, please visit [Kronos](https://www.
             <dependency>
                 <groupId>com.kotlinorm</groupId>
                 <artifactId>kronos-maven-plugin</artifactId>
-                <version>0.2.3</version>
+                <version>0.4.0</version>
             </dependency>
         </dependencies>
     </plugin>
@@ -119,3 +119,12 @@ If the interface returns the results shown below, Kronos has run successfully an
 properly.
 
 ![screen](https://github.com/Kronos-orm/kronos-example-solon/blob/main/screenshot/img.png?raw=true)
+
+## Logging
+
+Kronos logs to the console by default. Disable logging with the shared switch; re-enabling preserves the adapter, paths and custom factory:
+
+```kotlin
+Kronos.logging.enabled = false
+Kronos.logging.enabled = true
+```

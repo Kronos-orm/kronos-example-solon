@@ -13,7 +13,7 @@
 
     <groupId>com.kotlinorm</groupId>
     <artifactId>kronos-solon-example</artifactId>
-    <version>0.2.3</version>
+    <version>0.4.0</version>
     
     <packaging>jar</packaging>
 
@@ -21,8 +21,8 @@
 
     <properties>
         <kotlin.compiler.jvmTarget>17</kotlin.compiler.jvmTarget>
-        <kotlin.version>2.4.0</kotlin.version>
-        <kronos.version>0.2.3</kronos.version>
+        <kotlin.version>2.4.21</kotlin.version>
+        <kronos.version>0.4.0</kronos.version>
     </properties>
 
     <dependencies>
@@ -110,6 +110,10 @@
                         <arg>-java-parameters</arg>
                     </args>
                     <jvmTarget>${kotlin.compiler.jvmTarget}</jvmTarget>
+                    <args>
+                        <arg>-Xcollection-literals</arg>
+                        <arg>-Xcontext-sensitive-resolution</arg>
+                    </args>
                     <compilerPlugins>
                         <plugin>all-open</plugin>
                         <plugin>kronos-maven-plugin</plugin>
