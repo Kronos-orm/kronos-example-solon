@@ -22,7 +22,7 @@
     <properties>
         <kotlin.compiler.jvmTarget>17</kotlin.compiler.jvmTarget>
         <kotlin.version>2.4.21</kotlin.version>
-        <kronos.version>0.4.0</kronos.version>
+        <kronos.version>0.4.1-SNAPSHOT</kronos.version>
     </properties>
 
     <dependencies>
