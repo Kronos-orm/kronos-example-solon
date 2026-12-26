@@ -5,7 +5,7 @@ import com.kotlinorm.example.solon.DemoController
 import com.kotlinorm.example.solon.configureKronos
 import com.kotlinorm.example.solon.pool
 import com.kotlinorm.example.solon.pojos.User
-import com.kotlinorm.orm.ddl.table
+import com.kotlinorm.orm.ddl.schema
 import com.kotlinorm.orm.insert.insert
 import com.kotlinorm.orm.select.select
 
@@ -24,7 +24,7 @@ open class HelloTest {
     @Test
     open fun kronosCrudUsesMysql() {
         configureKronos()
-        pool.table.syncTable<User>()
+        pool.schema.syncTable<User>()
 
         val name = "solon-smoke-${System.nanoTime()}"
         User(name = name, age = 18).insert().execute()

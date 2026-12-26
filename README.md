@@ -4,7 +4,7 @@
 
 English | [简体中文](https://github.com/Kronos-orm/kronos-example-solon/blob/main/README-zh_CN.md)
 
-This is a sample project based on Solon + Kronos ORM + JDK 17 + Maven + Kotlin 2.4.21.
+This is a sample project based on Solon + Kronos ORM + JDK 17 + Maven + Kotlin 2.5.0.
 
 If you would like to learn more about Kronos, please visit [Kronos](https://www.kotlinorm.com/).
 
@@ -20,12 +20,12 @@ If you would like to learn more about Kronos, please visit [Kronos](https://www.
     <dependency>
         <groupId>com.kotlinorm</groupId>
         <artifactId>kronos-core</artifactId>
-        <version>0.4.0</version>
+        <version>0.5.0</version>
     </dependency>
     <dependency>
         <groupId>com.kotlinorm</groupId>
         <artifactId>kronos-jdbc-wrapper</artifactId>
-        <version>0.4.0</version>
+        <version>0.5.0</version>
     </dependency>
 </dependencies>
 ```
@@ -39,6 +39,10 @@ If you would like to learn more about Kronos, please visit [Kronos](https://www.
         <artifactId>kotlin-maven-plugin</artifactId>
         <extensions>true</extensions>
         <configuration>
+            <args>
+                <arg>-Xcollection-literals</arg>
+                <arg>-Xcontext-sensitive-resolution</arg>
+            </args>
             <compilerPlugins>
                 <plugin>all-open</plugin>
                 <plugin>kronos-maven-plugin</plugin>
@@ -53,7 +57,7 @@ If you would like to learn more about Kronos, please visit [Kronos](https://www.
             <dependency>
                 <groupId>com.kotlinorm</groupId>
                 <artifactId>kronos-maven-plugin</artifactId>
-                <version>0.4.0</version>
+                <version>0.5.0</version>
             </dependency>
         </dependencies>
     </plugin>
@@ -67,6 +71,7 @@ You can also replace it with another wrapper or customize the wrapper.
 
 ```kotlin
 import com.kotlinorm.Kronos
+import com.kotlinorm.beans.config.Naming
 import com.kotlinorm.wrappers.KronosJdbcWrapper
 import org.apache.commons.dbcp2.BasicDataSource
 
@@ -96,8 +101,8 @@ val pool by lazy { KronosJdbcWrapper(ds) }
 fun configureKronos() {
     with(Kronos) {
         dataSource = { pool }
-        fieldNamingStrategy = lineHumpNamingStrategy
-        tableNamingStrategy = lineHumpNamingStrategy
+        naming.column = Naming.LINE_HUMP
+        naming.table = Naming.LINE_HUMP
     }
 }
 

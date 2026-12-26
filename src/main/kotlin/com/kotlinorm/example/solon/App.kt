@@ -1,6 +1,7 @@
 package com.kotlinorm.example.solon
 
 import com.kotlinorm.Kronos
+import com.kotlinorm.beans.config.Naming
 import com.kotlinorm.wrappers.KronosJdbcWrapper
 import org.apache.commons.dbcp2.BasicDataSource
 import org.noear.solon.Solon
@@ -33,8 +34,8 @@ val pool by lazy { KronosJdbcWrapper(ds) }
 fun configureKronos() {
     with(Kronos) {
         dataSource = { pool }
-        fieldNamingStrategy = lineHumpNamingStrategy
-        tableNamingStrategy = lineHumpNamingStrategy
+        naming.column = Naming.LINE_HUMP
+        naming.table = Naming.LINE_HUMP
     }
 }
 
